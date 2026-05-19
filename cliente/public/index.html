@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora Distribuida — Patrón Broker</title>
+  <meta name="description" content="Sistema distribuido con patrón Broker para operaciones matemáticas. Grupo 5 — Sistemas Distribuidos." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ── Fondo animado ─────────────────────────────────────────────────────── -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- ── Header ────────────────────────────────────────────────────────────── -->
+    <header class="header">
+      <div class="header-badge">SISTEMAS DISTRIBUIDOS · GRUPO 5</div>
+      <h1 class="header-title">Calculadora Distribuida</h1>
+      <p class="header-subtitle">Patrón de Diseño <span class="highlight">Broker</span></p>
+    </header>
+
+    <!-- ── Diagrama de arquitectura ──────────────────────────────────────────── -->
+    <section class="arch-diagram" id="arch-diagram" aria-label="Diagrama de arquitectura">
+
+      <!-- Cliente -->
+      <div class="arch-node node-client active" id="node-client">
+        <div class="node-icon">🖥️</div>
+        <div class="node-label">Cliente Web</div>
+      </div>
+
+      <!-- Flecha Cliente → Broker -->
+      <div class="arch-arrow" id="arrow-cb">
+        <div class="arrow-line"></div>
+        <div class="arrow-label" id="arrow-cb-label"></div>
+      </div>
+
+      <!-- Broker -->
+      <div class="arch-node node-broker" id="node-broker">
+        <div class="node-icon">⚡</div>
+        <div class="node-label">Broker</div>
+        <div class="node-port">:5000</div>
+      </div>
+
+      <!-- 4 flechas individuales + 4 servidores -->
+      <div class="servers-section">
+        <div class="server-row">
+          <div class="arch-arrow server-arrow" id="arrow-suma">
+            <div class="arrow-line"></div>
+            <div class="arrow-label" id="arrow-suma-label"></div>
+          </div>
+          <div class="arch-node node-server" id="node-suma">
+            <div class="node-icon">➕</div>
+            <div class="node-label">Srv. Suma</div>
+            <div class="node-port">:6001</div>
+          </div>
+        </div>
+        <div class="server-row">
+          <div class="arch-arrow server-arrow" id="arrow-resta">
+            <div class="arrow-line"></div>
+            <div class="arrow-label" id="arrow-resta-label"></div>
+          </div>
+          <div class="arch-node node-server" id="node-resta">
+            <div class="node-icon">➖</div>
+            <div class="node-label">Srv. Resta</div>
+            <div class="node-port">:6002</div>
+          </div>
+        </div>
+        <div class="server-row">
+          <div class="arch-arrow server-arrow" id="arrow-multi">
+            <div class="arrow-line"></div>
+            <div class="arrow-label" id="arrow-multi-label"></div>
+          </div>
+          <div class="arch-node node-server" id="node-multi">
+            <div class="node-icon">✖️</div>
+            <div class="node-label">Srv. Multi.</div>
+            <div class="node-port">:6003</div>
+          </div>
+        </div>
+        <div class="server-row">
+          <div class="arch-arrow server-arrow" id="arrow-div">
+            <div class="arrow-line"></div>
+            <div class="arrow-label" id="arrow-div-label"></div>
+          </div>
+          <div class="arch-node node-server" id="node-div">
+            <div class="node-icon">➗</div>
+            <div class="node-label">Srv. Div.</div>
+            <div class="node-port">:6004</div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ── Panel principal ───────────────────────────────────────────────────── -->
+    <main class="main-card">
+
+      <!-- Operandos -->
+      <div class="inputs-row">
+        <div class="input-group">
+          <label for="operand-a" class="input-label">Operando A</label>
+          <input
+            type="number"
+            id="operand-a"
+            class="input-field"
+            placeholder="Ej: 10"
+            step="any"
+            aria-label="Primer operando"
+          />
+        </div>
+        <div class="input-separator">
+          <span id="op-symbol" class="op-symbol">?</span>
+        </div>
+        <div class="input-group">
+          <label for="operand-b" class="input-label">Operando B</label>
+          <input
+            type="number"
+            id="operand-b"
+            class="input-field"
+            placeholder="Ej: 5"
+            step="any"
+            aria-label="Segundo operando"
+          />
+        </div>
+      </div>
+
+      <!-- Botones de operación -->
+      <div class="ops-grid">
+        <button id="btn-suma"           class="op-btn btn-suma"    data-op="SUMA"           aria-label="Suma">
+          <span class="btn-icon">➕</span>
+          <span class="btn-label">Suma</span>
+        </button>
+        <button id="btn-resta"          class="op-btn btn-resta"   data-op="RESTA"          aria-label="Resta">
+          <span class="btn-icon">➖</span>
+          <span class="btn-label">Resta</span>
+        </button>
+        <button id="btn-multiplicacion" class="op-btn btn-multi"   data-op="MULTIPLICACION" aria-label="Multiplicación">
+          <span class="btn-icon">✖️</span>
+          <span class="btn-label">Multiplicación</span>
+        </button>
+        <button id="btn-division"       class="op-btn btn-div"     data-op="DIVISION"       aria-label="División">
+          <span class="btn-icon">➗</span>
+          <span class="btn-label">División</span>
+        </button>
+      </div>
+
+      <!-- Panel de resultado -->
+      <div class="result-panel" id="result-panel" aria-live="polite">
+        <div class="result-idle" id="result-idle">
+          <p>Selecciona una operación para comenzar</p>
+        </div>
+
+        <div class="result-loading hidden" id="result-loading">
+          <div class="spinner"></div>
+          <p>Enviando al Broker...</p>
+        </div>
+
+        <div class="result-success hidden" id="result-success">
+          <div class="result-equation" id="result-equation"></div>
+          <div class="result-value" id="result-value"></div>
+          <div class="result-route" id="result-route"></div>
+        </div>
+
+        <div class="result-error hidden" id="result-error">
+          <div class="error-icon">⚠️</div>
+          <div class="error-message" id="error-message"></div>
+        </div>
+      </div>
+
+      <!-- Historial -->
+      <div class="history-section">
+        <div class="history-header">
+          <h2 class="history-title">Historial de Operaciones</h2>
+          <button id="btn-clear-history" class="btn-clear" aria-label="Limpiar historial">Limpiar</button>
+        </div>
+        <ul class="history-list" id="history-list">
+          <li class="history-empty">Aún no hay operaciones realizadas.</li>
+        </ul>
+      </div>
+
+    </main>
+
+    <footer class="footer">
+      Práctica Calificada · Patrón Broker · Sistemas Distribuidos 2026
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "name": "broker-cliente-web",
+  "version": "1.0.0",
+  "description": "Cliente web del patrón Broker - Sistemas Distribuidos",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  }
+}

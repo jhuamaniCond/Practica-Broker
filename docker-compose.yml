@@ -1,0 +1,72 @@
+services:
+
+  # ── Servidor Suma ─────────────────────────────────────────────────────────────
+  servidor-suma:
+    build:
+      context: ./servidor-suma
+    container_name: servidor-suma
+    networks:
+      - broker-net
+    restart: unless-stopped
+
+  # ── Servidor Resta ────────────────────────────────────────────────────────────
+  servidor-resta:
+    build:
+      context: ./servidor-resta
+    container_name: servidor-resta
+    networks:
+      - broker-net
+    restart: unless-stopped
+
+  # ── Servidor Multiplicación ───────────────────────────────────────────────────
+  servidor-multiplicacion:
+    build:
+      context: ./servidor-multiplicacion
+    container_name: servidor-multiplicacion
+    networks:
+      - broker-net
+    restart: unless-stopped
+
+  # ── Servidor División ─────────────────────────────────────────────────────────
+  servidor-division:
+    build:
+      context: ./servidor-division
+    container_name: servidor-division
+    networks:
+      - broker-net
+    restart: unless-stopped
+
+  # ── Broker ────────────────────────────────────────────────────────────────────
+  broker:
+    build:
+      context: ./broker
+    container_name: broker
+    depends_on:
+      - servidor-suma
+      - servidor-resta
+      - servidor-multiplicacion
+      - servidor-division
+    networks:
+      - broker-net
+    restart: unless-stopped
+
+  # ── Cliente Web (Node.js) ─────────────────────────────────────────────────────
+  cliente:
+    build:
+      context: ./cliente
+    container_name: cliente-web
+    depends_on:
+      - broker
+    ports:
+      - "3000:3000"
+    environment:
+      - BROKER_HOST=broker
+      - BROKER_PORT=5000
+    networks:
+      - broker-net
+    restart: unless-stopped
+
+# ── Red compartida ────────────────────────────────────────────────────────────
+networks:
+  broker-net:
+    driver: bridge
